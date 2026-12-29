@@ -13,16 +13,16 @@
          <children>
             <VBox alignment="CENTER_LEFT" spacing="30.0">
                <children>
-                  <RadioButton fx:id="radioBtnSquareEdge5x5" mnemonicParsing="false" onAction="#getSelectedRadioBtnItem" style=": ;" text="Square Edge 5 x 5">
+                  <RadioButton fx:id="radioBtnSquareEdge5x5" selected="true" userData="5" mnemonicParsing="false" text="Square Edge 5 x 5">
                      <toggleGroup>
                         <ToggleGroup fx:id="edgeValueGroup" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton fx:id="radioBtnSquareEdge6x6" mnemonicParsing="false" onAction="#getSelectedRadioBtnItem" text="Square Edge 6 x 6" toggleGroup="$edgeValueGroup" />
-                  <RadioButton fx:id="radioBtnSquareEdge7x7" mnemonicParsing="false" onAction="#getSelectedRadioBtnItem" text="Square Edge 7 x 7" toggleGroup="$edgeValueGroup" />
-                  <RadioButton fx:id="radioBtnSquareEdge8x8" mnemonicParsing="false" onAction="#getSelectedRadioBtnItem" text="Square Edge 8 x 8" toggleGroup="$edgeValueGroup" />
-                  <RadioButton fx:id="radioBtnSquareEdge9x9" mnemonicParsing="false" onAction="#getSelectedRadioBtnItem" text="Square Edge 9 x 9" toggleGroup="$edgeValueGroup" />
-                  <RadioButton fx:id="radioBtnSquareEdge10x10" mnemonicParsing="false" onAction="#getSelectedRadioBtnItem" text="Square Edge 10 x 10" toggleGroup="$edgeValueGroup" />
+                  <RadioButton fx:id="radioBtnSquareEdge6x6" userData="6" mnemonicParsing="false" text="Square Edge 6 x 6" toggleGroup="$edgeValueGroup" />
+                  <RadioButton fx:id="radioBtnSquareEdge7x7" userData="7" mnemonicParsing="false" text="Square Edge 7 x 7" toggleGroup="$edgeValueGroup" />
+                  <RadioButton fx:id="radioBtnSquareEdge8x8" userData="8" mnemonicParsing="false" text="Square Edge 8 x 8" toggleGroup="$edgeValueGroup" />
+                  <RadioButton fx:id="radioBtnSquareEdge9x9" userData="9" mnemonicParsing="false" text="Square Edge 9 x 9" toggleGroup="$edgeValueGroup" />
+                  <RadioButton fx:id="radioBtnSquareEdge10x10" userData="10" mnemonicParsing="false" text="Square Edge 10 x 10" toggleGroup="$edgeValueGroup" />
                </children>
                <padding>
                   <Insets top="30.0" />

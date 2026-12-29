@@ -5,6 +5,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -26,15 +28,31 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
+                  <Button fx:id="btnPause" mnemonicParsing="false" onAction="#pause" text="PAUSE">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
                   <Button fx:id="btnReset" mnemonicParsing="false" onAction="#resetGame" text="RESET">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
+                  <HBox fx:id="speedBox" alignment="CENTER" spacing="10.0">
+                     <children>
+                        <ToggleButton styleClass="speedBtn" text="SLOW" userData="SLOW">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="speedGroup" />
+                           </toggleGroup>
+                        </ToggleButton>
+                        <ToggleButton selected="true" styleClass="speedBtn" text="NORMAL" toggleGroup="$speedGroup" userData="NORMAL" />
+                        <ToggleButton styleClass="speedBtn" text="MAX" toggleGroup="$speedGroup" userData="MAX" />
+                     </children>
+                  </HBox>
                   <Separator fx:id="seperator1" prefWidth="200.0" />
                   <Label fx:id="lblTotalStep" text="TOTAL STEP  " />
                   <Label fx:id="lblTotalStepValue" text="0" />
-                  <Separator fx:id="seperator2" prefWidth="200.0" style=": rgb(124, 208, 54); : 1 1 0 1; : rgb(124, 208, 54);" />
+                  <Separator fx:id="seperator2" prefWidth="200.0" />
                   <Label fx:id="lblCurrentStep" text="CURRENT STEP" />
                   <Label fx:id="lblCurrentStepValue" text="0" />
                   <Separator fx:id="seperator3" prefWidth="200.0" />
@@ -60,12 +78,12 @@
                   <Insets />
                </BorderPane.margin>
                <padding>
-                  <Insets left="200.0" />
+                  <Insets left="100.0" />
                </padding>
             </HBox>
          </top>
          <center>
-            <AnchorPane fx:id="anchorPaneForButtons" prefHeight="390.0" prefWidth="580.0" snapToPixel="false" style=": ;" BorderPane.alignment="CENTER_RIGHT">
+            <AnchorPane fx:id="anchorPaneForButtons" prefHeight="390.0" prefWidth="580.0" snapToPixel="false" BorderPane.alignment="CENTER_RIGHT">
                <children>
                   <VBox fx:id="vBoxToCenterButtons" alignment="CENTER" layoutX="110.0" layoutY="23.0" prefHeight="217.0" prefWidth="243.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                </children></AnchorPane>

@@ -45,8 +45,8 @@
     -fx-text-fill: cyan;
 }
 
-#solutionFirst, #solutionSecond {
-    -fx-pref-width: 750px;
+#solutionFirst, #solutionSecond, #solutionSecondFast, #solutionThird {
+    -fx-pref-width: 900px;
     -fx-font-size: 30;
     -fx-font-family: "Courier New";
     -fx-cursor: hand;
@@ -59,7 +59,7 @@
 #radioBtnSquareEdge8x8:hover,
 #radioBtnSquareEdge9x9:hover,
 #radioBtnSquareEdge10x10:hover,
-#solutionFirst:hover, #solutionSecond:hover {
+#solutionFirst:hover, #solutionSecond:hover, #solutionSecondFast:hover, #solutionThird:hover {
     -fx-text-size: 25;
     -fx-text-fill: rgb(10, 20, 30);
     -fx-font-weight: bold;
@@ -115,7 +115,7 @@
     -fx-font-family: "Courier New";
 }
 
-#btnMainMenu, #btnStepBack, #btnReset {
+#btnMainMenu, #btnStepBack, #btnPause, #btnReset {
     -fx-font-size: 27;
     -fx-font-weight: bold;
     -fx-font-family: "Courier New";
@@ -129,7 +129,7 @@
     -fx-background-color: Transparent;
 }
 
-#btnMainMenu:hover, #btnStepBack:hover, #btnReset:hover {
+#btnMainMenu:hover, #btnStepBack:hover, #btnPause:hover, #btnReset:hover {
     -fx-border-color: red;
     -fx-text-fill: white;
     -fx-background-color: black;
@@ -199,3 +199,22 @@
     -fx-max-height: 65;
 }
 
+
+.speedBtn {
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+    -fx-font-family: "Courier New";
+    -fx-pref-width: 140;
+    -fx-border-color: cyan;
+    -fx-border-width: 3px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-text-fill: cyan;
+    -fx-cursor: hand;
+    -fx-background-color: Transparent;
+}
+
+.speedBtn:selected {
+    -fx-text-fill: rgb(10, 20, 30);
+    -fx-background-color: cyan;
+}

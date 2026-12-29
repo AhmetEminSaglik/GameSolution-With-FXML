@@ -1,87 +1,30 @@
 package scene.menu.playgame;
 
-import algorithm.errormessage.joptionpanel.ShowPanel;
-import algorithm.game.gamerepo.player.person.Person;
-import algorithm.game.gamerepo.player.person.PersonSpecialStuffToPrepareBeforeStartGame;
-import algorithm.game.gamerepo.player.robot.Robot;
-import algorithm.game.gamerepo.player.robot.solution.RobotSpecialStuffToPrepareBeforeStartGame;
-import algorithm.game.move.fundamental.MoveBack;
-import algorithm.game.move.fundamental.MoveForward;
-import algorithm.game.play.PlayerMove;
-import algorithm.game.play.input.person.ButtonClickInputForFXML;
-import algorithm.game.play.input.person.PersonInput;
-import algorithm.game.play.input.person.PersonPlayingStyle;
-import algorithm.game.play.input.robot.RobotPlayingStyle;
-import scene.SwitchNewScene;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
-import preparegamebyselectingmenu.PrepareGameBySelectingMenu;
-import scene.basescenecontroller.BaseSceneController;
-import scene.menu.main.MainMenuSceneUIDesigner;
+import scene.ScreenController;
+import scene.menu.main.MainMenuController;
 import scene.menu.playgame.solutionChoice.SolutionChoiceController;
-import scene.menu.playgame.solutionChoice.SolutionChoiceSceneUIDesigner;
 import scene.menu.selectedgeevalue.EdgeValueController;
-import scene.menu.selectedgeevalue.EdgeValueSceneUIDesigner;
 
-public class PlayGameMenuController extends BaseSceneController /*implements ISelectPlayer*//*, ISelectPlayer */ {
+public class PlayGameMenuController extends ScreenController {
 
-    private PrepareGameBySelectingMenu prepareGameBySelectingMenu;
-
-    public PlayGameMenuController(PrepareGameBySelectingMenu prepareGameBySelectingMenu) {
-        super(prepareGameBySelectingMenu);
-        this.prepareGameBySelectingMenu = prepareGameBySelectingMenu;
+    @Override
+    public String fxmlPath() {
+        return "/scene/menu/playgame/PlayGameMenu.fxml";
     }
 
     @FXML
-    private VBox menuVBox;
-
-    @FXML
-    private Button btnPersonWantToPlay;
-
-    @FXML
-    private Button btnRobotWillPlay;
-
-    @FXML
-    private Button btnPersonvsRobot;
-
-    @FXML
-    private Button btnGoBack;
-
-
-    @FXML
-    void playGameByPerson(ActionEvent event) {
-        Person person = new Person();
-
-        prepareGameBySelectingMenu.setPlayer(person);
-        prepareGameBySelectingMenu.setPlayerPlayingStyle(new PersonPlayingStyle(prepareGameBySelectingMenu.getPlayer()));
-       prepareGameBySelectingMenu.setPlayerSpecialStuffToPrepareBeforeStartGame(new PersonSpecialStuffToPrepareBeforeStartGame(prepareGameBySelectingMenu));
-
-        prepareGameBySelectingMenu.getPlayer().setIPlayerInput(new PersonInput(new ButtonClickInputForFXML((Person) prepareGameBySelectingMenu.getPlayer())));
-
-        new SwitchNewScene().switchScene(anchorPane, new EdgeValueSceneUIDesigner(new EdgeValueController(prepareGameBySelectingMenu)).getCreatedScene());
+    void playGameByPerson() {
+        goTo(EdgeValueController.forPerson());
     }
 
     @FXML
-    void playGameByRobot(ActionEvent event) {
-        Robot robot = new Robot();
-
-        prepareGameBySelectingMenu.setPlayer(robot);
-
-        prepareGameBySelectingMenu.setPlayerPlayingStyle(new RobotPlayingStyle(prepareGameBySelectingMenu.getPlayer()));
-        prepareGameBySelectingMenu.setPlayerSpecialStuffToPrepareBeforeStartGame(new RobotSpecialStuffToPrepareBeforeStartGame(prepareGameBySelectingMenu));
-
-        new SwitchNewScene().switchScene(anchorPane, new SolutionChoiceSceneUIDesigner(new SolutionChoiceController(prepareGameBySelectingMenu)).getCreatedScene());
+    void playGameByRobot() {
+        goTo(new SolutionChoiceController());
     }
 
     @FXML
-    void playBothPersonAndRobot(ActionEvent event) {
-        ShowPanel.show(/*getClass(), */getClass().getName()+ "--> DAHA BIR SEY EKLENMEDI");
-    }
-
-    @FXML
-    void goBackMenu(ActionEvent event) {
-        new SwitchNewScene().switchScene(anchorPane, new MainMenuSceneUIDesigner().getCreatedScene());
+    void goBackMenu() {
+        goTo(new MainMenuController());
     }
 }

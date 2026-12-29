@@ -3,55 +3,28 @@ package algorithm.game;
 import algorithm.game.gamerepo.Model;
 import algorithm.game.gamerepo.player.Player;
 
+/** Bir tahta ve onda oynayan oyuncu. */
 public class Game {
-    protected long roundCounter = 0;
-    private Model model;
-    private Player player;
-    protected int overLongRoundCounter = 0;
 
-    public Game(Model model, Player player) {   
-        this.model = model;
-        this.player = player;
-    }
+    public static final int MIN_SIZE = 5;
+    public static final int MAX_SIZE = 10;
 
-    public Game() {
+    private final Model model;
+    private final Player player;
+
+    public Game(int size) {
+        if (size < MIN_SIZE || size > MAX_SIZE) {
+            throw new IllegalArgumentException("Tahta " + MIN_SIZE + " ile " + MAX_SIZE + " arasinda olmali: " + size);
+        }
+        model = new Model(size);
+        player = new Player(this);
     }
 
     public Model getModel() {
         return model;
     }
 
-    public void setModel(Model model) {
-
-        this.model = model;
-    }
-
     public Player getPlayer() {
         return player;
-    }
-
-    public void resetRoundCounter() {
-        roundCounter = 0;
-    }
-
-    public void increaseRoundCounter() {
-        roundCounter++;
-        if (roundCounter == Long.MAX_VALUE) {
-            roundCounter = 0;
-            overLongRoundCounter++;
-
-        }
-    }
-
-    public long getRoundCounter() {
-        return roundCounter;
-    }
-
-    public int getOverLongRoundCounter() {
-        return overLongRoundCounter;
-    }
-
-    public void setPlayer(Player player) {
-        this.player = player;
     }
 }

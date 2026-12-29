@@ -1,0 +1,10 @@
+# Derleme ciktisi
+target/
+out/
+*.class
+
+# paketle.bat'in urettigi program (~85 MB)
+PathExplorer/
+
+.DS_Store
+.idea/workspace.xml

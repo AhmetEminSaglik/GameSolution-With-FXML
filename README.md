@@ -3,15 +3,24 @@ Youtube Link : https://www.youtube.com/watch?v=CuqyXDdQcRA&list=PLkpzlWtSe0YKpE9
 <br>
 Linkedin Link : https://www.linkedin.com/posts/ahmeteminsaglik_java-javafx-algorithm-activity-7086650246633521154-jvPQ?utm_source=share&utm_medium=member_desktop
 
-## How to run Project? ( For Intelij idea. )
+## How to run Project?
 
-1. Clone the project onto your laptop.
-2. Open the project.
-3. Fix and copy the following sentence: "--module-path "<b><i>your_java_fx_sdk_location</i></b>\lib" --add-modules javafx.controls,javafx.fxml."
-4. Go to Run > Edit Configuration > VM section (shortcut: "Alt + M"), paste the sentence here, the copied in step 3. Then click Apply.
-6. Run the project, and the game will start. 
-<br> <br> Notes :
-<br> JDK Version : 11
+**On Windows:** double click `PathExplorer\PathExplorer.exe`. No JDK or JavaFX installation is needed.
+
+This folder is not in the repository. To create it, or to renew it after a code change, run `paketle.bat` (needs JDK 17+ and Maven).
+
+**In IntelliJ IDEA:** open the project as a Maven project (`pom.xml`) and run `main.App`. JavaFX is downloaded by Maven, no VM option is needed.
+
+## Solutions
+
+| Solution | Max board |
+|---|---|
+| First: Combination | 10 x 10 |
+| Second: Predict Next Step | 10 x 10 |
+| Second: Predict Next Step (Fast) | 8 x 8 |
+| Third: Count Neighbours | 10 x 10 |
+
+While a solution is running, its speed can be changed (`SLOW`, `NORMAL`, `MAX`) and it can be paused.
 
 <!--<hr>
 

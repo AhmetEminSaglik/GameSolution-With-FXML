@@ -1,83 +1,101 @@
 package algorithm.game.gamerepo.player;
 
-
-import algorithm.compass.Compass;
 import algorithm.game.Game;
-import algorithm.game.gamerepo.player.robot.TimeKeeper;
-import algorithm.game.location.DirectionLocation;
+import algorithm.game.location.Direction;
 import algorithm.game.location.Location;
-import algorithm.game.location.LocationsList;
-import algorithm.game.play.PlayerMove;
-import algorithm.game.play.input.person.IPlayerInput;
-import algorithm.game.rule.BaseGameRule;
-import algorithm.print.FileWriteProcess;
-import algorithm.print.PrintAble;
+import algorithm.game.move.Move;
+import algorithm.game.move.MoveBack;
+import algorithm.game.move.MoveForward;
+import algorithm.game.move.MoveListener;
 
-public abstract class Player implements UpdateableVistedDirection, PrintableEveryStepToSee {
-    protected IPlayerInput iPlayerInput;
-    protected PlayerMove playerMove;
-    protected String name;
-    protected PrintAble printableFileScore;
-    protected boolean printAbleEveryStep;
+import java.util.Arrays;
 
-    protected int squareTotalSolvedValue = 0;
-    protected Game game;
-    private boolean visitedDirections[][];
-    TimeKeeper timeKeeper = new TimeKeeper();
-    Score score;
+/** Tahtadaki oyuncu: nerede, kacinci adimda, hangi yonleri denedi. Hamleye kim karar verirse versin aynidir. */
+public class Player {
 
-
-    public void clearVisitedDirections() {
-        visitedDirections = new boolean[(int) Math.pow(game.getModel().getGameSquares().length, 2)]
-                [new LocationsList().getListOfLocationsAccordingToPlayerCompass(game.getPlayer().getCompass()).size()];
-    }
-
-    public void clearStepValue() {
-        step = 0;
-    }
-
-    public void setGame(Game game) {
-        this.game = game;
-        game.setPlayer(this);
-        score = new Score(game, this);
-        clearVisitedDirections();
-
-
-        int squareEdge = game.getModel().getGameSquares().length;
-        printableFileScore = new FileWriteProcess((squareEdge * squareEdge) + "_EverySingleSquareTotalValue");
-
-    }
-
-    public abstract void setPlayerMove(PlayerMove playerMove/*MoveForward moveForward, MoveBack moveBack*/);
-
-
-    public BaseGameRule gameRule;
-    Location location = new Location();
-
+    private final Game game;
+    private final Location location = new Location();
+    private Move moveForward;
+    private Move moveBack;
     private int step = 0;
+    /** {@code [adim][yon]}: o adimda hangi yonler denendi. */
+    private boolean[][] visitedDirections;
 
-    private Compass compass;
-
-    public abstract BaseGameRule getGameRule();
-
-    public void setGameRules(BaseGameRule gameRule) {
-        this.gameRule = gameRule;
+    public Player(Game game) {
+        this.game = game;
+        listenMoves(MoveListener.NONE);
+        clearVisitedDirections();
     }
+
+    /** Hafiza tutan cozumler hamlelerden haberdar olsun. */
+    public void listenMoves(MoveListener listener) {
+        moveForward = new MoveForward(game, listener);
+        moveBack = new MoveBack(game, listener);
+    }
+
+    /** Tahtayi bosaltir ve oyuncuyu (x, y) karesine 1. adimla koyar. */
+    public void startAt(int x, int y) {
+        game.getModel().clearBoard();
+        clearVisitedDirections();
+        location.set(x, y);
+        step = 1;
+        game.getModel().placeStep(1, x, y);
+    }
+
+    public void play(Direction direction) {
+        Move move = direction == Direction.BACK ? moveBack : moveForward;
+        move.play(direction);
+    }
+
+    /** Tahta doldu mu? */
+    public boolean isSolved() {
+        return step == game.getModel().getTotalSquareCount();
+    }
+
+    /** Bulunulan kareden gidilebilecek bos kare kalmadi mi? */
+    public boolean isStuck() {
+        for (Direction direction : Direction.FORWARD) {
+            if (isFree(direction)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean isFree(Direction direction) {
+        return game.getModel().isFree(location.getX() + direction.dx, location.getY() + direction.dy);
+    }
+
+    // ---- denenen yonler ----
+
+    /** Bu adimda, bulunulan kareden o yone gidilebilir mi? Kare bos olmali ve yon bu adimda denenmemis olmali. */
+    public boolean canGo(Direction direction) {
+        return isFree(direction) && !visitedDirections[step][direction.ordinal()];
+    }
+
+    public void markTried(Direction direction) {
+        visitedDirections[step][direction.ordinal()] = true;
+    }
+
+    /** Bu adimdan geri donulurken: kareye baska yoldan gelinirse yonler yeniden denenebilmeli. */
+    public void forgetTriedDirections() {
+        if (step < visitedDirections.length) {
+            Arrays.fill(visitedDirections[step], false);
+        }
+    }
+
+    private void clearVisitedDirections() {
+        visitedDirections = new boolean[game.getModel().getTotalSquareCount()][Direction.COUNT];
+    }
+
+    // ---- konum ve adim ----
 
     public Location getLocation() {
         return location;
     }
 
-    public void setLocation(Location location) {
-        this.location = location;
-    }
-
     public int getStep() {
         return step;
-    }
-
-    public void setStep(int step) {
-        this.step = step;
     }
 
     public void increaseStep() {
@@ -88,67 +106,8 @@ public abstract class Player implements UpdateableVistedDirection, PrintableEver
         step--;
     }
 
-    public final int getInput(Game game) {
-        return iPlayerInput.getInput(game);
-    }
-
-    public abstract Compass getCompass();
-
     @Override
-    public void updateVisitedDirection(boolean sealOrUnseal, int step, DirectionLocation location) {
-
+    public String toString() {
+        return "Player{location=" + location + ", step=" + step + '}';
     }
-
-    public Game getGame() {
-        return game;
-    }
-
-    public boolean[][] getVisitedDirections() {
-        return visitedDirections;
-    }
-
-    public TimeKeeper getTimeKeeper() {
-        return timeKeeper;
-    }
-
-    public Score getScore() {
-        return score;
-    }
-
-    public PlayerMove getPlayerMove() {
-        return playerMove;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getSquareTotalSolvedValue() {
-        return squareTotalSolvedValue;
-    }
-
-    public void increaseSquareTotalSolvedValue() {
-        squareTotalSolvedValue++;
-    }
-
-    public void resetSquareTotalSolvedValue() {
-        squareTotalSolvedValue = 0;
-    }
-
-    public PrintAble getPrintableFileScore() {
-        return printableFileScore;
-    }
-
-    public IPlayerInput getIPlayerInput() {
-        return iPlayerInput;
-    }
-
-    public void setIPlayerInput(IPlayerInput iPlayerInput) {
-        this.iPlayerInput = iPlayerInput;
-    }
-
 }

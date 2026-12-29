@@ -1,42 +1,28 @@
 package scene.game;
 
-
 import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 
-public class SquareButton extends Button {
-    private int x, y;
-    public  static final String NORMAL_SQUARE_BTN_ID = "SquareBtn";
+/** Tahtadaki bir kare. Gorunusu menu.css'teki id'lerden gelir. */
+class SquareButton extends Button {
 
-    public SquareButton(int x, int y) {
-        this.x = x;
-        this.y = y;
-        setId(NORMAL_SQUARE_BTN_ID);
-        setPrefSize(40, 40);
+    static final String EMPTY = "SquareBtn";
+    static final String VISITED = "visitedSquareBtn";
+    static final String CURRENT = "currentBtn";
+    static final String HINT = "hintBtn";
+
+    SquareButton() {
+        setId(EMPTY);
         setCursor(Cursor.HAND);
     }
 
-    public int getX() {
-        return x;
-    }
-
-    public void setX(int x) {
-        this.x = x;
-    }
-
-    public int getY() {
-        return y;
-    }
-
-    public void setY(int y) {
-        this.y = y;
-    }
-
-    @Override
-    public String toString() {
-        return "SquareButton{" +
-                "x=" + x +
-                ", y=" + y +
-                '}';
+    /** Sadece degiseni gunceller; saniyede 60 kez cagrilir. */
+    void show(String look, String text) {
+        if (!look.equals(getId())) {
+            setId(look);
+        }
+        if (!text.equals(getText())) {
+            setText(text);
+        }
     }
 }

@@ -13,12 +13,14 @@
          <children>
             <VBox alignment="CENTER_LEFT" spacing="30.0">
                <children>
-                  <RadioButton fx:id="solutionFirst" mnemonicParsing="false" onAction="#getSelectedSolution" style=": ;" text="(First)  Solution : Combination">
+                  <RadioButton fx:id="solutionFirst" selected="true" userData="FIRST" mnemonicParsing="false" text="(First)  Solution : Combination">
                      <toggleGroup>
                         <ToggleGroup fx:id="solutionGroup" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton fx:id="solutionSecond" mnemonicParsing="false" onAction="#getSelectedSolution" text="(Second) Solution : Predict Next Step" toggleGroup="$solutionGroup" />
+                  <RadioButton fx:id="solutionSecond" userData="SECOND" mnemonicParsing="false" text="(Second) Solution : Predict Next Step" toggleGroup="$solutionGroup" />
+                  <RadioButton fx:id="solutionSecondFast" userData="SECOND_FAST" mnemonicParsing="false" text="(Second) Solution : Predict Next Step (Fast)" toggleGroup="$solutionGroup" />
+                  <RadioButton fx:id="solutionThird" userData="THIRD" mnemonicParsing="false" text="(Third)  Solution : Count Neighbours" toggleGroup="$solutionGroup" />
                </children>
                <padding>
                   <Insets top="30.0" />
@@ -27,7 +29,7 @@
                   <Insets />
                </VBox.margin>
             </VBox>
-            <Button fx:id="btnStart" mnemonicParsing="false" onAction="#startGame" text="Next" />
+            <Button fx:id="btnStart" mnemonicParsing="false" onAction="#next" text="Next" />
             <Button fx:id="btnGoBack" mnemonicParsing="false" onAction="#goBack" text="Go Back" />
          </children>
       </VBox>

@@ -10,7 +10,7 @@
          <children>
             <Button fx:id="btnPersonWantToPlay" mnemonicParsing="false" onAction="#playGameByPerson" prefHeight="50.0" prefWidth="226.0" text="I Want To Play" />
             <Button fx:id="btnRobotWillPlay" mnemonicParsing="false" onAction="#playGameByRobot" prefHeight="50.0" prefWidth="226.0" text="I Want To See Solution" />
-            <Button fx:id="btnPersonvsRobot" disable="true" mnemonicParsing="false" onAction="#playBothPersonAndRobot" prefHeight="50.0" prefWidth="226.0" text="Me VS Robot ???" />
+            <Button fx:id="btnPersonvsRobot" disable="true" mnemonicParsing="false" prefHeight="50.0" prefWidth="226.0" text="Me VS Robot ???" />
             <Button fx:id="btnGoBack" mnemonicParsing="false" onAction="#goBackMenu" prefHeight="50.0" prefWidth="226.0" text="Go Back" />
          </children>
       </VBox>

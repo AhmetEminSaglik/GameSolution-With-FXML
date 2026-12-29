@@ -1,43 +1,24 @@
 package scene.menu.main;
 
-import javafx.event.ActionEvent;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import preparegamebyselectingmenu.PrepareGameBySelectingMenu;
-import scene.SwitchNewScene;
-import scene.basescenecontroller.BaseSceneController;
+import scene.ScreenController;
 import scene.menu.playgame.PlayGameMenuController;
-import scene.menu.playgame.PlayGameMenuSceneUIDesigner;
-import scene.menu.settings.SettingsController;
-import scene.menu.settings.SettingsUIDesigner;
 
-public class MainMenuController extends BaseSceneController  /*implements Initializable*/ {
+public class MainMenuController extends ScreenController {
 
-   private PrepareGameBySelectingMenu prepareGameBySelectingMenu;
-    public MainMenuController(PrepareGameBySelectingMenu prepareGameBySelectingMenu) {
-        super(prepareGameBySelectingMenu);
-        this.prepareGameBySelectingMenu = prepareGameBySelectingMenu;
-    }
-    @FXML
-    void openPlayGameMenu(ActionEvent event) {
-
-        new SwitchNewScene().switchScene(anchorPane, new PlayGameMenuSceneUIDesigner(new PlayGameMenuController(prepareGameBySelectingMenu)).getCreatedScene());
-
+    @Override
+    public String fxmlPath() {
+        return "/scene/menu/main/MainMenu.fxml";
     }
 
     @FXML
-    void openSettings(ActionEvent event) {
-        new SwitchNewScene().switchScene(anchorPane, new SettingsUIDesigner(new SettingsController(prepareGameBySelectingMenu)).getCreatedScene());
+    void openPlayGameMenu() {
+        goTo(new PlayGameMenuController());
     }
 
     @FXML
-    void openHowToPlay(ActionEvent event) {
-
+    void exitFromApplication() {
+        Platform.exit();
     }
-
-    @FXML
-    void exitFromApplication(ActionEvent event) {
-        System.exit(0);
-    }
-
-
 }

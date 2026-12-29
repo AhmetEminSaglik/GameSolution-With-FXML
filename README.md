@@ -16,6 +16,8 @@ Start on any square of the board and visit every square once. You move by jumpin
 
 The first algorithm tries every legal move. The second one gives each move a weight and leaves dead ends early. On a 6x6 board both find the same 8.25 million solutions, and the second one is about 25 times faster in my measurements.
 
+The third one keeps track of how many free neighbours each square has, so it looks at no more than 8 squares per step. On my server it finds all the 6x6 solutions in 7.4 seconds; the second one needs 2 minutes 51 seconds. There is also a fast version of the second algorithm for boards up to 8x8. You can choose any of them in the game, change the speed (`SLOW`, `NORMAL`, `MAX`) and pause it.
+
 The algorithms are in `src/algorithm/game/gamerepo/player/robot/solution`.
 
 ## Technologies
@@ -24,27 +26,17 @@ Java, JavaFX, FXML
 
 ## Run
 
-**With the jar:** download [GameWithFXML.jar](https://github.com/AhmetEminSaglik/GameSolution-With-FXML/blob/deploy/JavaFx-jar/GameWithFXML.jar). It needs Java 17 and works on Windows.
+**On Windows:** run `paketle.bat` once (it needs JDK 17+ and Maven). It creates `PathExplorer\PathExplorer.exe`. After that the game opens with a double click and needs no JDK or JavaFX.
 
-```
-java -jar GameWithFXML.jar
-```
+**In IntelliJ IDEA:** you need JDK 17 or newer. JavaFX is downloaded by Maven.
 
-**In IntelliJ IDEA:** you need JDK 16 or newer and the [JavaFX SDK](https://gluonhq.com/products/javafx/).
-
-1. Clone and open the project:
+1. Clone the project and open its `pom.xml` as a project:
 
    ```
    git clone https://github.com/AhmetEminSaglik/GameSolution-With-FXML.git
    ```
 
-2. Go to Run > Edit Configurations > VM options and add this line with your own JavaFX path:
-
-   ```
-   --module-path "your_javafx_sdk\lib" --add-modules javafx.controls,javafx.fxml
-   ```
-
-3. Run `main.Main`.
+2. Run `main.App`. No VM option is needed.
 
 ## Screenshots
 

@@ -1,100 +1,66 @@
 package scene.menu.selectedgeevalue;
 
-import algorithm.game.gamerepo.IDetermineEdgeValue;
-import javafx.event.ActionEvent;
+import algorithm.game.Game;
+import algorithm.game.gamerepo.player.robot.solution.SolutionAlgorithm;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
+import javafx.scene.Node;
+import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.layout.VBox;
-import preparegamebyselectingmenu.PrepareGameBySelectingMenu;
-import scene.SwitchNewScene;
-import scene.basescenecontroller.BaseSceneController;
+import scene.ScreenController;
 import scene.game.GameController;
-import scene.game.GameSceneUIDesigner;
+import scene.game.PersonPlayingStyle;
+import scene.game.PlayingStyle;
+import scene.game.RobotPlayingStyle;
 import scene.menu.playgame.PlayGameMenuController;
-import scene.menu.playgame.PlayGameMenuSceneUIDesigner;
 
-import java.net.URL;
-import java.util.ResourceBundle;
+import java.util.function.IntFunction;
 
-public class EdgeValueController extends BaseSceneController implements IDetermineEdgeValue {
+/** Tahta boyutu secimi. */
+public class EdgeValueController extends ScreenController {
 
-    int UNSELECTED_VALUE = -1;
-    private PrepareGameBySelectingMenu prepareGameBySelectingMenu;
+    private final int maxSize;
+    private final IntFunction<PlayingStyle> newPlay;
 
-    public EdgeValueController(PrepareGameBySelectingMenu prepareGameBySelectingMenu) {
-        super(prepareGameBySelectingMenu);
-        this.prepareGameBySelectingMenu = prepareGameBySelectingMenu;
-    }
-
-    @FXML
-    private VBox menuFirstDeepVBox;
-
-    int squareEdgeValue = UNSELECTED_VALUE;
-
-    @FXML
-    private Button btnStart;
+    /** Her secenegin {@code userData}'si tahta kenaridir. */
     @FXML
     private ToggleGroup edgeValueGroup;
-    @FXML
-    private RadioButton radioBtnSquareEdge5x5;
-    @FXML
-    private RadioButton radioBtnSquareEdge6x6;
-    @FXML
-    private RadioButton radioBtnSquareEdge7x7;
-    @FXML
-    private RadioButton radioBtnSquareEdge8x8;
-    @FXML
-    private RadioButton radioBtnSquareEdge9x9;
-    @FXML
-    private RadioButton radioBtnSquareEdge10x10;
 
+    private EdgeValueController(int maxSize, IntFunction<PlayingStyle> newPlay) {
+        this.maxSize = maxSize;
+        this.newPlay = newPlay;
+    }
+
+    public static EdgeValueController forPerson() {
+        return new EdgeValueController(Game.MAX_SIZE, PersonPlayingStyle::new);
+    }
+
+    public static EdgeValueController forRobot(SolutionAlgorithm algorithm) {
+        return new EdgeValueController(algorithm.maxSize(), size -> new RobotPlayingStyle(algorithm, size));
+    }
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-    }
-
-
-    @FXML
-    void getSelectedRadioBtnItem(ActionEvent event) {
-
-        if (radioBtnSquareEdge5x5.equals(edgeValueGroup.getSelectedToggle())) {
-            squareEdgeValue = 5;
-        } else if (radioBtnSquareEdge6x6.equals(edgeValueGroup.getSelectedToggle())) {
-            squareEdgeValue = 6;
-        } else if (radioBtnSquareEdge7x7.equals(edgeValueGroup.getSelectedToggle())) {
-            squareEdgeValue = 7;
-        } else if (radioBtnSquareEdge8x8.equals(edgeValueGroup.getSelectedToggle())) {
-            squareEdgeValue = 8;
-        } else if (radioBtnSquareEdge9x9.equals(edgeValueGroup.getSelectedToggle())) {
-            squareEdgeValue = 9;
-        } else if (radioBtnSquareEdge10x10.equals(edgeValueGroup.getSelectedToggle())) {
-            squareEdgeValue = 10;
-        }
-
+    public String fxmlPath() {
+        return "/scene/menu/selectedgeevalue/EdgeValue.fxml";
     }
 
     @FXML
-    void startGame(ActionEvent event) {
-        if (squareEdgeValue != UNSELECTED_VALUE) {
-            prepareGameBySelectingMenu.buildGameModel(this);
-            prepareGameBySelectingMenu.getPlayerSpecialStuffToPrepareBeforeStartGame().prepare();
-            new SwitchNewScene().switchScene(anchorPane, new GameSceneUIDesigner(new GameController(prepareGameBySelectingMenu)).getCreatedScene());
-        } else {
-            //TODO hata message bastirilacak : Edge Value Controller
-            System.out.println("HATA MESAJI BASTIRILACAK");
+    void initialize() {
+        for (Toggle toggle : edgeValueGroup.getToggles()) {
+            ((Node) toggle).setDisable(sizeOf(toggle) > maxSize);
         }
     }
 
     @FXML
-    void goBack(ActionEvent event) {
-        new SwitchNewScene().switchScene(anchorPane, new PlayGameMenuSceneUIDesigner(new PlayGameMenuController(prepareGameBySelectingMenu)).getCreatedScene());
+    void startGame() {
+        goTo(new GameController(newPlay.apply(sizeOf(edgeValueGroup.getSelectedToggle()))));
     }
 
-    @Override
-    public int determineEdgeValue() {
-        return squareEdgeValue;
+    @FXML
+    void goBack() {
+        goTo(new PlayGameMenuController());
+    }
+
+    private static int sizeOf(Toggle toggle) {
+        return Integer.parseInt((String) toggle.getUserData());
     }
 }
